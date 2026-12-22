@@ -18,6 +18,10 @@
 
 ---
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**378**（2026-08-19 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-08-19:2026-12-21/dsh-skill)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## 快速安装与上手
 
 无需手动寻找各个 Agent 的技能安装路径，或者从零摸索脚手架，直接使用一键安装：

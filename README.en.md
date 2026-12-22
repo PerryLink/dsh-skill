@@ -18,6 +18,10 @@ English | [中文](README.md)
 
 ---
 
+<!-- automd:npm-downloads -->
+> npm total downloads: **378** (2026-08-19 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-08-19:2026-12-21/dsh-skill); raw npm count incl. CI/mirrors/bots)
+<!-- /automd:npm-downloads -->
+
 ## Quickstart & Installation
 
 Get started instantly without manually looking up agent skill paths:
@@ -177,6 +181,20 @@ dsh-skill/
 ├── SECURITY.md              # Security reporting policy
 └── LICENSE                  # MIT License
 ```
+
+---
+
+## Example Walkthrough
+
+Once installed, simply tell DeepSeek Harness:
+
+> *"Build a DSH tool plugin `dsh-curl-tools` following official conventions to send HTTP GET requests, and complete testing in an isolated local environment."*
+
+The AI will automatically:
+1. Read the official guidelines, create a spec-compliant `package.json`, and configure `esbuild` externalization rules;
+2. Write strongly typed parameter validation via `defineTool` and build clean UI display cards;
+3. Launch testing in an isolated `.dsh-dev/` directory without touching your daily configuration;
+4. Run typecheck and artifact audit before delivering the final package.
 
 ---
 
