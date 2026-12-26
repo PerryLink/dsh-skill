@@ -3,6 +3,7 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export interface CordisContext {
+  effect?: (callback: () => (() => void) | void) => void
   skills?: {
     register: (skill: {
       name: string
@@ -32,12 +33,17 @@ export function apply(ctx: CordisContext) {
       if (existsSync(skillPath)) {
         try {
           const content = readFileSync(skillPath, 'utf8')
-          ctx.skills.register({
+          const registerSkill = () => ctx.skills!.register({
             name: 'dsh-plugin-dev',
             description: 'Official development guide and SOP for DeepSeek Harness plugins, tools, and hooks.',
             content,
             metadata: { provider: 'dsh-skill' },
           })
+          if (typeof ctx.effect === 'function') {
+            ctx.effect(registerSkill)
+          } else {
+            registerSkill()
+          }
           break
         } catch {
           // Ignore read errors and continue
